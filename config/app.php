@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\ServiceProvider;
 
-return [
+return [ /**設定の一覧（配列）をLaravelへ返す */
 
     /*
     |--------------------------------------------------------------------------
@@ -16,7 +16,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Laravel'),/**APP_NAMEがなければLarabelを使う */
 
     /*
     |--------------------------------------------------------------------------
@@ -29,7 +29,7 @@ return [
     |
     */
 
-    'env' => env('APP_ENV', 'production'),
+    'env' => env('APP_ENV', 'production'),/** Larabelが動く環境、本番*/
 
     /*
     |--------------------------------------------------------------------------
@@ -42,7 +42,7 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),
+    'debug' => (bool) env('APP_DEBUG', false),/**エラーを詳しく表示するかどうか */
 
     /*
     |--------------------------------------------------------------------------
@@ -57,7 +57,7 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
-    'asset_url' => env('ASSET_URL'),
+    'asset_url' => env('ASSET_URL'),/**CSSや画像などのURL */
 
     /*
     |--------------------------------------------------------------------------
@@ -70,7 +70,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'UTC',/**協定世界時を基準にする */
 
     /*
     |--------------------------------------------------------------------------
@@ -83,7 +83,7 @@ return [
     |
     */
 
-    'locale' => 'en',
+    'locale' => 'en',/**言語設定,英語 */
 
     /*
     |--------------------------------------------------------------------------
@@ -96,7 +96,7 @@ return [
     |
     */
 
-    'fallback_locale' => 'en',
+    'fallback_locale' => 'en',/**予備言語、英語 */
 
     /*
     |--------------------------------------------------------------------------
@@ -109,8 +109,7 @@ return [
     |
     */
 
-    'faker_locale' => 'en_US',
-
+    'faker_locale' => 'en_US',/** Factoryで使う　英語圏の名前、など*/
     /*
     |--------------------------------------------------------------------------
     | Encryption Key
@@ -122,9 +121,9 @@ return [
     |
     */
 
-    'key' => env('APP_KEY'),
+    'key' => env('APP_KEY'),/**秘密鍵 */
 
-    'cipher' => 'AES-256-CBC',
+    'cipher' => 'AES-256-CBC',/**暗号化方式 */
 
     /*
     |--------------------------------------------------------------------------
@@ -139,8 +138,8 @@ return [
     |
     */
 
-    'maintenance' => [
-        'driver' => 'file',
+    'maintenance' => [ /**メンテナンスモードの設定 */
+        'driver' => 'file',/**メンテナンス状態をファイルで管理 */
         // 'store' => 'redis',
     ],
 
@@ -155,7 +154,7 @@ return [
     |
     */
 
-    'providers' => ServiceProvider::defaultProviders()->merge([
+    'providers' => ServiceProvider::defaultProviders()->merge([ /**Larabel標準と自分のserviceproviderをすべて読み込む */
         /*
          * Package Service Providers...
          */
@@ -163,11 +162,13 @@ return [
         /*
          * Application Service Providers...
          */
-        App\Providers\AppServiceProvider::class,
-        App\Providers\AuthServiceProvider::class,
-        // App\Providers\BroadcastServiceProvider::class,
+        App\Providers\AppServiceProvider::class,/**Laravel全体で使う初期設定を書く場所 */
+        App\Providers\AuthServiceProvider::class,/**認証・認可を設定 */
+        //App\Providers\BroadcastServiceProvider::class,/**リアルタイム通信 */
         App\Providers\EventServiceProvider::class,
-        App\Providers\RouteServiceProvider::class,
+        App\Providers\RouteServiceProvider::class,/**ルートを読み込むPHP */
+        App\Providers\FortifyServiceProvider::class, /**Laravelの認証機能
+         */
     ])->toArray(),
 
     /*
@@ -181,7 +182,7 @@ return [
     |
     */
 
-    'aliases' => Facade::defaultAliases()->merge([
+    'aliases' => Facade::defaultAliases()->merge([ /**短く書ける仕組み,標準仕様とオリジナルを合体 */
         // 'Example' => App\Facades\Example::class,
     ])->toArray(),
 
