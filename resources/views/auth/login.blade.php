@@ -3,7 +3,7 @@
         <div class="bg-white rounded-lg shadow-md p-8">
             <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">ログイン</h2>
 
-            <form method="POST" action="{{ route('login') }}" novalidate> /**ブラウザのHTML5バリデーションを無効化し、Laravelのバリデーションを使用する */
+            <form method="POST" action="{{ route('login') }}" novalidate> /**ブラウザのHTMLバリデーションを無効化し、Laravelのバリデーションを使用する */
                 @csrf
 
                 <div class="mb-4">

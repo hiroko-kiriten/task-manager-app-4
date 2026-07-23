@@ -1,6 +1,6 @@
 <?php
 
-use App\Providers\RouteServiceProvider;
+use App\Providers\RouteServiceProvider;/**ログイン後のリダイレクト先を RouteServiceProvider::HOME を参照する */
 use Laravel\Fortify\Features;
 
 return [
