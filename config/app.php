@@ -167,8 +167,7 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
         //App\Providers\BroadcastServiceProvider::class,/**リアルタイム通信 */
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,/**ルートを読み込むPHP */
-        App\Providers\FortifyServiceProvider::class, /**Laravelの認証機能
-         */
+        App\Providers\FortifyServiceProvider::class, /**Laravelの認証機能 FortifyServiceProviderを追加*/
     ])->toArray(),
 
     /*
