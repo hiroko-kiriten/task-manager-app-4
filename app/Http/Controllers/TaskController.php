@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\TaskRequest;
-use App\Models\Category;
-use App\Models\Task;
+use App\Models\Category;/**カテゴリーのモデルを使う */
+use App\Models\Task;/**タスクのモデルを使う */
 
 class TaskController extends Controller
 {
@@ -13,13 +13,13 @@ class TaskController extends Controller
      */
     public function index()
     {
-        $tasks = auth()->user()->tasks()/** ログインユーザーのタスクを取得*/
-            ->with('category')/**カテゴリー情報をEager Loadingで取得（N+1問題を回避） */
-            ->orderBy('priority', 'desc')/**優先度の高い順にソート */
-            ->orderBy('created_at', 'desc')/**作成順新しいものから */
+        $tasks = auth()->user()->tasks()
+            ->with('category')
+            ->orderBy('priority', 'desc')
+            ->orderBy('created_at', 'desc')
             ->get();
 
-        return view('tasks.index', compact('tasks'));
+        return view('tasks.index', compact('tasks'));/**コントローラーの $tasks をBladeへ渡す */
     }
 
     /**
@@ -35,11 +35,10 @@ class TaskController extends Controller
     /**
      * タスクを新規作成
      */
-    public function store(TaskRequest $request)/** FormRequestによる自動バリデーション*/
-    
+    public function store(TaskRequest $request)/**バリデーション済みのリクエスト */
     {
-        $validated = $request->validated();/** バリデーション済みデータを取得*/
-        $validated['user_id'] = auth()->id();/**タスクの所有者チェック（次のセクションでPolicyに移行） */
+        $validated = $request->validated();/**リクエストがバリデーション済であること */
+        $validated['user_id'] = auth()->id();/**ユーザーIDと紐づいている（ログインしている）こと */
 
         Task::create($validated);
 
@@ -52,27 +51,23 @@ class TaskController extends Controller
      */
     public function show(Task $task)
     {
-        // 他のユーザーのタスクにはアクセスできない
-        if ($task->user_id !== auth()->id()) {
-            abort(403);
-        }
+        // Policyによる認可チェック
+        $this->authorize('view', $task);/**この人はこのタスクを見ていいか */
 
-        $task->load('category');
+        $task->load('category');/**Eager Loading。taskとCategoryを一緒に取得します。 */
 
-        return view('tasks.show', compact('task'));
+        return view('tasks.show', compact('task'));/**resources/views/tasks/show.blade.phpへ$taskを渡している */
     }
 
     /**
      * タスク編集フォームを表示
      */
-    public function edit(Task $task)
+    public function edit(Task $task) /**Taskモデルからtaskの変数をもらう */
     {
-        // 他のユーザーのタスクにはアクセスできない
-        if ($task->user_id !== auth()->id()) {
-            abort(403);
-        }
+        // Policyによる認可チェック
+        $this->authorize('update', $task);/**編集権限があるかチェック */
 
-        $categories = Category::orderBy('name')->get();
+        $categories = Category::orderBy('name')->get();/**カテゴリー一覧を取得 */
 
         return view('tasks.edit', compact('task', 'categories'));
     }
@@ -80,28 +75,24 @@ class TaskController extends Controller
     /**
      * タスクを更新
      */
-    public function update(TaskRequest $request, Task $task)
+    public function update(TaskRequest $request, Task $task)/**Requests/TaskRequest.phpからrequest変数をもらい、Taskモデルからtask変数をもらって更新処理をする */
     {
-        // 他のユーザーのタスクにはアクセスできない
-        if ($task->user_id !== auth()->id()) {
-            abort(403);
-        }
+        // Policyによる認可チェック
+        $this->authorize('update', $task);/**更新権限があるか */
 
-        $task->update($request->validated());
+        $task->update($request->validated());/** バリデーションチェック*/
 
-        return redirect()->route('tasks.index')
+        return redirect()->route('tasks.index')/**タスク一覧にリダイレクト */
             ->with('success', 'タスクを更新しました。');
     }
 
     /**
      * タスクを削除
      */
-    public function destroy(Task $task)
+    public function destroy(Task $task)/**削除処理 */
     {
-        // 他のユーザーのタスクにはアクセスできない
-        if ($task->user_id !== auth()->id()) {
-            abort(403);
-        }
+        // Policyによる認可チェック
+        $this->authorize('delete', $task);
 
         $task->delete();
 
