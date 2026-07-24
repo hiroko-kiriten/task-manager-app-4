@@ -1,19 +1,12 @@
 <?php
 
+use App\Http\Controllers\Api\TaskController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
+Route::get('/user', function (Request $request) {  /**GET /api/userというURLが来たらこの処理を実行 */
+    return $request->user(); /** 現在ログインしているユーザー*/
+})->middleware('auth:sanctum'); /**ログインしている人だけアクセスできる */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+// 公開API（認証不要）
+Route::apiResource('tasks', TaskController::class)->only(['index', 'show']);/**APIリソースルートを登録（createとeditを除く)指定したアクションのみルートを登録 */
