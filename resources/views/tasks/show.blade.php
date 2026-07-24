@@ -47,9 +47,12 @@
 
         {{-- アクションボタン --}}
         <div class="flex space-x-4 mt-8 pt-6 border-t border-gray-200">
+            @can('update',$task)/**認可チェック、TaskPolicyのupdateメソッドがtrueを返す場合のみ表示 */
             <a href="{{ route('tasks.edit',$task) }}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
                 編集
             </a>/**編集ボタンの表示とルート */
+            @endcan
+            @can('delete',$task)
             <form action="{{ route('tasks.destroy',$task) }}" method="POST" onsubmit="return confirm('本当に削除しますか？');">/**確認の表示とルート */
                 @csrf /**トークン検証 */
                 @method('DELETE')
@@ -57,6 +60,7 @@
                     削除
                 </button>
             </form>
+            @endcan
         </div>
     </div>
 </x-app-layout>
