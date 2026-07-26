@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class CategoryRequest extends FormRequest/**Formrequestの機能を引継いでいる */
+class CategoryRequest extends FormRequest /**Formrequestの機能を引継いでいる */
 {
     /**
      * リクエストの認可
@@ -25,7 +25,7 @@ class CategoryRequest extends FormRequest/**Formrequestの機能を引継いで�
                 'required',
                 'string',
                 'max:255',
-                Rule::unique('categories', 'name')->ignore($this->category),/**categoriesテーブルのname列と重複していないか,更新時は自分自身は除外 */
+                Rule::unique('categories', 'name')->ignore($this->category), /**categoriesテーブルのname列と重複していないか,更新時は自分自身は除外 */
             ],
         ];
     }

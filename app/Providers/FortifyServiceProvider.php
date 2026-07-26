@@ -2,19 +2,19 @@
 
 namespace App\Providers;
 
-use App\Actions\Fortify\CreateNewUser;/**ユーザー登録を担当するクラス */
-use App\Actions\Fortify\ResetUserPassword;/** パスワードリセット担当*/
-use App\Actions\Fortify\UpdateUserPassword;/**パスワード変更 */
-use App\Actions\Fortify\UpdateUserProfileInformation;/**プロフィール変更 */
-use Illuminate\Cache\RateLimiting\Limit;/**ログイン回数制限 */
-use Illuminate\Http\Request;/**ブラウザから送られてくる情報 */
-use Illuminate\Support\Facades\RateLimiter;/**ログイン失敗回数を管理 */
+use App\Actions\Fortify\CreateNewUser; /**ユーザー登録を担当するクラス */
+use App\Actions\Fortify\ResetUserPassword; /** パスワードリセット担当*/
+use App\Actions\Fortify\UpdateUserPassword; /**パスワード変更 */
+use App\Actions\Fortify\UpdateUserProfileInformation; /**プロフィール変更 */
+use Illuminate\Cache\RateLimiting\Limit; /**ログイン回数制限 */
+use Illuminate\Http\Request; /**ブラウザから送られてくる情報 */
+use Illuminate\Support\Facades\RateLimiter; /**ログイン失敗回数を管理 */
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Str;/**文字列操作クラス */
-use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;/**二段階認証 */
-use Laravel\Fortify\Fortify;/**Fortify本体 */
+use Illuminate\Support\Str; /**文字列操作クラス */
+use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable; /**二段階認証 */
+use Laravel\Fortify\Fortify; /**Fortify本体 */
 
-class FortifyServiceProvider extends ServiceProvider/**LarabelのServiceProviderを引継ぐ*/
+class FortifyServiceProvider extends ServiceProvider /**LarabelのServiceProviderを引継ぐ*/
 {
     /**
      * Register any application services.
@@ -41,7 +41,7 @@ class FortifyServiceProvider extends ServiceProvider/**LarabelのServiceProvider
             return Limit::perMinute(5)->by($throttleKey); /** 制限キー*/
         });
 
-         // 認証ビューの設定
+        // 認証ビューの設定
         Fortify::loginView(function () {
             return view('auth.login'); /**ログインビューを指定 */
         });
@@ -50,5 +50,4 @@ class FortifyServiceProvider extends ServiceProvider/**LarabelのServiceProvider
             return view('auth.register'); /**登録ビューを指定 */
         });
     }
-        
 }

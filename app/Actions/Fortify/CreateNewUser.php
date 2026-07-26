@@ -6,7 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-//use Illuminate\Validation\ValidationException;
+// use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 class CreateNewUser implements CreatesNewUsers /** Fortifyの契約インターフェースを実装*/
@@ -17,8 +17,6 @@ class CreateNewUser implements CreatesNewUsers /** Fortifyの契約インター�
      * Validate and create a newly registered user.
      *
      * @param  array<string, string>  $input
-     *
-     * 
      */
     public function create(array $input): User
     {
@@ -37,7 +35,7 @@ class CreateNewUser implements CreatesNewUsers /** Fortifyの契約インター�
         return User::create([
             'name' => $input['name'],
             'email' => $input['email'],
-            'password' => Hash::make($input['password']),/**パスワードをハッシュ化して保存 */
+            'password' => Hash::make($input['password']), /**パスワードをハッシュ化して保存 */
         ]);
     }
 }

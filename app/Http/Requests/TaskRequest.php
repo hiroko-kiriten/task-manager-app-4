@@ -20,10 +20,10 @@ class TaskRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'category_id' => 'required|exists:categories,id',/**categoriesテーブルに存在するIDかを検証*/
+            'category_id' => 'required|exists:categories,id', /**categoriesテーブルに存在するIDかを検証*/
             'title' => 'required|string|max:255',
             'description' => 'nullable|string|max:1000',
-            'priority' => 'required|integer|in:1,2,3',/** 1, 2, 3のいずれかの値かを検証*/
+            'priority' => 'required|integer|in:1,2,3', /** 1, 2, 3のいずれかの値かを検証*/
         ];
     }
 

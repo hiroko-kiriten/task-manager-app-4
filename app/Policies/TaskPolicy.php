@@ -10,7 +10,7 @@ class TaskPolicy
     /**
      * タスク詳細を表示できるか
      */
-    public function view(User $user, Task $task): bool　/**useモデルのuser,taskモデルのtaskを参照して詳細表示 */
+    public function view(User $user, Task $task): bool
     {
         return $user->id === $task->user_id;
     }/**ログインユーザーのIDとタスクの所有者IDが一致すればtrue（許可）、そうでなければfalse（拒否）」を返す */

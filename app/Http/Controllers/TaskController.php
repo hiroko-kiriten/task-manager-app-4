@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\TaskRequest;
-use App\Models\Category;/**カテゴリーのモデルを使う */
-use App\Models\Task;/**タスクのモデルを使う */
+use App\Models\Category; /**カテゴリーのモデルを使う */
+use App\Models\Task; /**タスクのモデルを使う */
 
 class TaskController extends Controller
 {
@@ -19,7 +19,7 @@ class TaskController extends Controller
             ->orderBy('created_at', 'desc')
             ->get();
 
-        return view('tasks.index', compact('tasks'));/**コントローラーの $tasks をBladeへ渡す */
+        return view('tasks.index', compact('tasks')); /**コントローラーの $tasks をBladeへ渡す */
     }
 
     /**
@@ -37,8 +37,8 @@ class TaskController extends Controller
      */
     public function store(TaskRequest $request)/**バリデーション済みのリクエスト */
     {
-        $validated = $request->validated();/**リクエストがバリデーション済であること */
-        $validated['user_id'] = auth()->id();/**ユーザーIDと紐づいている（ログインしている）こと */
+        $validated = $request->validated(); /**リクエストがバリデーション済であること */
+        $validated['user_id'] = auth()->id(); /**ユーザーIDと紐づいている（ログインしている）こと */
 
         Task::create($validated);
 
@@ -52,11 +52,11 @@ class TaskController extends Controller
     public function show(Task $task)
     {
         // Policyによる認可チェック
-        $this->authorize('view', $task);/**この人はこのタスクを見ていいか */
+        $this->authorize('view', $task); /**この人はこのタスクを見ていいか */
 
-        $task->load('category');/**Eager Loading。taskとCategoryを一緒に取得します。 */
+        $task->load('category'); /**Eager Loading。taskとCategoryを一緒に取得します。 */
 
-        return view('tasks.show', compact('task'));/**resources/views/tasks/show.blade.phpへ$taskを渡している */
+        return view('tasks.show', compact('task')); /**resources/views/tasks/show.blade.phpへ$taskを渡している */
     }
 
     /**
@@ -65,9 +65,9 @@ class TaskController extends Controller
     public function edit(Task $task) /**Taskモデルからtaskの変数をもらう */
     {
         // Policyによる認可チェック
-        $this->authorize('update', $task);/**編集権限があるかチェック */
+        $this->authorize('update', $task); /**編集権限があるかチェック */
 
-        $categories = Category::orderBy('name')->get();/**カテゴリー一覧を取得 */
+        $categories = Category::orderBy('name')->get(); /**カテゴリー一覧を取得 */
 
         return view('tasks.edit', compact('task', 'categories'));
     }
@@ -78,9 +78,9 @@ class TaskController extends Controller
     public function update(TaskRequest $request, Task $task)/**Requests/TaskRequest.phpからrequest変数をもらい、Taskモデルからtask変数をもらって更新処理をする */
     {
         // Policyによる認可チェック
-        $this->authorize('update', $task);/**更新権限があるか */
+        $this->authorize('update', $task); /**更新権限があるか */
 
-        $task->update($request->validated());/** バリデーションチェック*/
+        $task->update($request->validated()); /** バリデーションチェック*/
 
         return redirect()->route('tasks.index')/**タスク一覧にリダイレクト */
             ->with('success', 'タスクを更新しました。');

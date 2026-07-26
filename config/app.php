@@ -1,9 +1,14 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\AuthServiceProvider;
+use App\Providers\EventServiceProvider;
+use App\Providers\FortifyServiceProvider;
+use App\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\ServiceProvider;
 
-return [ /**設定の一覧（配列）をLaravelへ返す */
+return [/**設定の一覧（配列）をLaravelへ返す */
 
     /*
     |--------------------------------------------------------------------------
@@ -16,7 +21,7 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),/**APP_NAMEがなければLarabelを使う */
+    'name' => env('APP_NAME', 'Laravel'), /**APP_NAMEがなければLarabelを使う */
 
     /*
     |--------------------------------------------------------------------------
@@ -29,7 +34,7 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
     |
     */
 
-    'env' => env('APP_ENV', 'production'),/** Larabelが動く環境、本番*/
+    'env' => env('APP_ENV', 'production'), /** Larabelが動く環境、本番*/
 
     /*
     |--------------------------------------------------------------------------
@@ -42,7 +47,7 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),/**エラーを詳しく表示するかどうか */
+    'debug' => (bool) env('APP_DEBUG', false), /**エラーを詳しく表示するかどうか */
 
     /*
     |--------------------------------------------------------------------------
@@ -57,7 +62,7 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
 
     'url' => env('APP_URL', 'http://localhost'),
 
-    'asset_url' => env('ASSET_URL'),/**CSSや画像などのURL */
+    'asset_url' => env('ASSET_URL'), /**CSSや画像などのURL */
 
     /*
     |--------------------------------------------------------------------------
@@ -70,7 +75,7 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
     |
     */
 
-    'timezone' => 'UTC',/**協定世界時を基準にする */
+    'timezone' => 'UTC', /**協定世界時を基準にする */
 
     /*
     |--------------------------------------------------------------------------
@@ -83,7 +88,7 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
     |
     */
 
-    'locale' => 'en',/**言語設定,英語 */
+    'locale' => 'en', /**言語設定,英語 */
 
     /*
     |--------------------------------------------------------------------------
@@ -96,7 +101,7 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
     |
     */
 
-    'fallback_locale' => 'en',/**予備言語、英語 */
+    'fallback_locale' => 'en', /**予備言語、英語 */
 
     /*
     |--------------------------------------------------------------------------
@@ -109,7 +114,7 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
     |
     */
 
-    'faker_locale' => 'en_US',/** Factoryで使う　英語圏の名前、など*/
+    'faker_locale' => 'en_US', /** Factoryで使う　英語圏の名前、など*/
     /*
     |--------------------------------------------------------------------------
     | Encryption Key
@@ -121,9 +126,9 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
     |
     */
 
-    'key' => env('APP_KEY'),/**秘密鍵 */
+    'key' => env('APP_KEY'), /**秘密鍵 */
 
-    'cipher' => 'AES-256-CBC',/**暗号化方式 */
+    'cipher' => 'AES-256-CBC', /**暗号化方式 */
 
     /*
     |--------------------------------------------------------------------------
@@ -138,8 +143,8 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
     |
     */
 
-    'maintenance' => [ /**メンテナンスモードの設定 */
-        'driver' => 'file',/**メンテナンス状態をファイルで管理 */
+    'maintenance' => [/**メンテナンスモードの設定 */
+        'driver' => 'file', /**メンテナンス状態をファイルで管理 */
         // 'store' => 'redis',
     ],
 
@@ -154,7 +159,7 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
     |
     */
 
-    'providers' => ServiceProvider::defaultProviders()->merge([ /**Larabel標準と自分のserviceproviderをすべて読み込む */
+    'providers' => ServiceProvider::defaultProviders()->merge([/**Larabel標準と自分のserviceproviderをすべて読み込む */
         /*
          * Package Service Providers...
          */
@@ -162,12 +167,12 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
         /*
          * Application Service Providers...
          */
-        App\Providers\AppServiceProvider::class,/**Laravel全体で使う初期設定を書く場所 */
-        App\Providers\AuthServiceProvider::class,/**認証・認可を設定 */
-        //App\Providers\BroadcastServiceProvider::class,/**リアルタイム通信 */
-        App\Providers\EventServiceProvider::class,
-        App\Providers\RouteServiceProvider::class,/**ルートを読み込むPHP */
-        App\Providers\FortifyServiceProvider::class, /**Laravelの認証機能 FortifyServiceProviderを追加*/
+        AppServiceProvider::class, /**Laravel全体で使う初期設定を書く場所 */
+        AuthServiceProvider::class, /**認証・認可を設定 */
+        // App\Providers\BroadcastServiceProvider::class,/**リアルタイム通信 */
+        EventServiceProvider::class,
+        RouteServiceProvider::class, /**ルートを読み込むPHP */
+        FortifyServiceProvider::class, /**Laravelの認証機能 FortifyServiceProviderを追加*/
     ])->toArray(),
 
     /*
@@ -181,7 +186,7 @@ return [ /**設定の一覧（配列）をLaravelへ返す */
     |
     */
 
-    'aliases' => Facade::defaultAliases()->merge([ /**短く書ける仕組み,標準仕様とオリジナルを合体 */
+    'aliases' => Facade::defaultAliases()->merge([/**短く書ける仕組み,標準仕様とオリジナルを合体 */
         // 'Example' => App\Facades\Example::class,
     ])->toArray(),
 

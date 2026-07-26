@@ -1,6 +1,6 @@
 <?php
 
-use App\Providers\RouteServiceProvider;/**ログイン後のリダイレクト先を RouteServiceProvider::HOME を参照する */
+use App\Providers\RouteServiceProvider; /**ログイン後のリダイレクト先を RouteServiceProvider::HOME を参照する */
 use Laravel\Fortify\Features;
 
 return [
@@ -16,7 +16,7 @@ return [
     |
     */
 
-    'guard' => 'web',/**誰がログインしているか」を管理する仕組み */
+    'guard' => 'web', /**誰がログインしているか」を管理する仕組み */
 
     /*
     |--------------------------------------------------------------------------
@@ -29,7 +29,7 @@ return [
     |
     */
 
-    'passwords' => 'users',/** パスワードリセットで使う設定 */
+    'passwords' => 'users', /** パスワードリセットで使う設定 */
 
     /*
     |--------------------------------------------------------------------------
@@ -46,7 +46,7 @@ return [
     |
     */
 
-    'username' => 'email',/**ログインするときメールを使う */
+    'username' => 'email', /**ログインするときメールを使う */
 
     'email' => 'email',
 
@@ -61,7 +61,7 @@ return [
     |
     */
 
-    'lowercase_usernames' => true,/**大文字・小文字が混ざっても変換推測できる */
+    'lowercase_usernames' => true, /**大文字・小文字が混ざっても変換推測できる */
 
     /*
     |--------------------------------------------------------------------------
@@ -74,7 +74,7 @@ return [
     |
     */
 
-    'home' => RouteServiceProvider::HOME, 
+    'home' => RouteServiceProvider::HOME,
 
     /*    |--------------------------------------------------------------------------
     | Fortify Routes Prefix / Subdomain
@@ -86,7 +86,7 @@ return [
     |
     */
 
-    'prefix' => '',/**URLの先頭に付ける文字 */
+    'prefix' => '', /**URLの先頭に付ける文字 */
 
     'domain' => null,
 
@@ -101,7 +101,7 @@ return [
     |
     */
 
-    'middleware' => ['web'],/**middlewareはリクエストの通行チェック */
+    'middleware' => ['web'], /**middlewareはリクエストの通行チェック */
 
     /*
     |--------------------------------------------------------------------------
@@ -114,9 +114,9 @@ return [
     |
     */
 
-    'limiters' => [ /**総当たり攻撃対策 */
+    'limiters' => [/**総当たり攻撃対策 */
         'login' => 'login',
-        'two-factor' => 'two-factor',/**二段階認証 */
+        'two-factor' => 'two-factor', /**二段階認証 */
     ],
 
     /*
@@ -130,7 +130,7 @@ return [
     |
     */
 
-    'views' => true,/**Fortifyが画面を表示 */
+    'views' => true, /**Fortifyが画面を表示 */
 
     /*
     |--------------------------------------------------------------------------
@@ -143,13 +143,13 @@ return [
     |
     */
 
-    'features' => [ /**Fortifyで利用する機能の一覧 */
-        Features::registration(),/**ユーザー登録機能 */
-        Features::resetPasswords(),/**パスワードリセット機能 */
+    'features' => [/**Fortifyで利用する機能の一覧 */
+        Features::registration(), /**ユーザー登録機能 */
+        Features::resetPasswords(), /**パスワードリセット機能 */
         // Features::emailVerification(),/**メール認証 */
-        Features::updateProfileInformation(),/** プロフィール変更*/
-        Features::updatePasswords(),/**パスワード変更 */
-        Features::twoFactorAuthentication([ /**二段階認証 */
+        Features::updateProfileInformation(), /** プロフィール変更*/
+        Features::updatePasswords(), /**パスワード変更 */
+        Features::twoFactorAuthentication([/**二段階認証 */
             'confirm' => true,
             'confirmPassword' => true,
             // 'window' => 0,/**二段階認証を本当に有効にしますか */
