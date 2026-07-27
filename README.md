@@ -18,21 +18,29 @@ git version 2.43.0
 
 
 ## ER図
+[users]                     [categories]
+  id (PK)                     id (PK)
+  name                        name
+  email                       created_at
+  password                    updated_at
+  created_at                    |
+  updated_at                    |
+    |                           |
+    | 1:多                      | 1:多
+    |                           |
+    +---------------------------+
+                |
+                v
+            [tasks]
+              id (PK)
+              user_id (FK) -----> users.id
+              category_id (FK) -> categories.id
+              title
+              description
+              priority
+              created_at
+              updated_at
 
-```mermaid
-erDiagram
-    users {
-        ○○○○○
-        ○○○○○
-    }
-
-    ○○○○○ {
-        ○○○○○
-        ○○○○○
-    }
-
-    ○○○○○ ||--o{ ○○○○○ : "has many"
-```
 
 ## 開発環境URL
 
@@ -93,15 +101,21 @@ Docker version 29.5.3
 
 ## 機能一覧
 
-- User　一覧機能・詳細機能・登録機能・編集機能・削除機能
-- Task 一覧機能・詳細機能・登録機能・編集機能・削除機能
+- User　登録機能・ログイン・ログアウト
+- Task 一覧機能（自分ののみ）・詳細機能・登録機能・編集機能(自分ののみ）・削除機能(自分ののみ）
 - Category 一覧機能・登録機能・編集機能・削除機能
 - 
 - 
 
 ## APIエンドポイント一覧
 
-○○○○○○ ○○○○○○ ○○○○○○ ○○○○○○ ○○○○○○ ○○○○○○ ○○○○○○ ○○○○○○ ○○○○○○
+一覧取得 GET	/api/tasks
+登録	POST	/api/tasks
+更新	PUT / PATCH	/api/tasks/〇
+削除	DELETE	/api/tasks/〇
+
+
+
 
 | HTTPメソッド | URI | 概要 |
 |---|---|---|
