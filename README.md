@@ -61,7 +61,7 @@ Docker version 29.5.3
 
 2. **.envファイルの準備**
 
-  DB_CONNECTION=mysql
+DB_CONNECTION=mysql
 DB_HOST=mysql
 DB_PORT=3306
 DB_DATABASE=laravel
@@ -108,17 +108,19 @@ docker run --rm \
 
 
 7. **フロントエンドのビルド**
+8. 
 ./vendor/bin/sail up -d
 sail npm install
 sail npm install -D tailwindcss@^3.4.0 postcss autoprefixer
 sail npx tailwindcss init -p
 
    
-8. **アプリケーションへのアクセス**
+9. **アプリケーションへのアクセス**
 
-    ○○○○○○ ○○○○○○ ○○○○○○ ○○○○○○ ○○○○○○
-    ○○○○○○ ○○○○○○ ○○○○○○ ○○○○○○ ○○○○○○
-
+   docker compose up -d
+   ./vendor/bin/sail up -d
+   http://localhost
+   
 ## テスト実行
 
   # 全てのテストを実行
